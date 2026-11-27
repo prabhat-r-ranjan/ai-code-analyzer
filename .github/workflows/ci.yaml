@@ -1,17 +1,18 @@
-name: AI Code Analyzer containerPort
+name: AI Code Analyzer CI
 
 on:
   push:
     branches:
       - feature/migration-assessment
+
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
+
     steps:
-      #- run: echo "Workflow started"
       - name: Checkout repository
         uses: actions/checkout@v7
-      
+
       - name: Build Docker image
         run: docker build -t ai-code-analyzer:ci .
 
