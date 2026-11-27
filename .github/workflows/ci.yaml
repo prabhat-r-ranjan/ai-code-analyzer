@@ -14,3 +14,9 @@ jobs:
       
       - name: Build Docker image
         run: docker build -t ai-code-analyzer:ci .
+
+      - name: Start container
+        run: docker run -d --name analyzer -p 8000:8000 ai-code-analyzer:ci
+
+      - name: Smoke test
+        run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8000/health
